@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="LearnFlex - Portal de cursos online com certificação. Aprenda programação, design, marketing e data science com os melhores profissionais."
+    />
+    <meta
+      name="keywords"
+      content="cursos online, programação, design, marketing, data science, certificação"
+    />
+    <title>LearnFlex - Portal de Cursos Online</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- SOLUÇÃO 1: Navegação Consistente -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="#" class="logo">LearnFlex</a>
+        <ul class="nav-menu" id="navMenu">
+          <li class="nav-item">
+            <a href="#" class="nav-link active" data-section="inicio">
+              Início
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-section="cursos"> Cursos </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-section="programacao">
+              Programação
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-section="design"> Design </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-section="marketing">
+              Marketing
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-section="perfil"> Perfil </a>
+          </li>
+        </ul>
+
+        <!-- Menu hambúrguer para mobile -->
+        <div class="mobile-menu-toggle" id="mobileMenuToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Breadcrumb Contextual -->
+    <div class="breadcrumb">
+      <div class="breadcrumb-container" id="breadcrumbContainer">
+        <a href="#" data-section="inicio">Início</a>
+        <span class="breadcrumb-separator">›</span>
+        <a href="#" data-section="cursos">Cursos</a>
+        <span class="breadcrumb-separator">›</span>
+        <a href="#" data-section="programacao">Programação</a>
+        <span class="breadcrumb-separator">›</span>
+        <span class="current-page">Python para Data Science</span>
+      </div>
+    </div>
+
+    <!-- Container Principal -->
+    <main class="main-container" id="main-content">
+      <div class="content-area">
+        <!-- SOLUÇÃO 5: Sistema de Busca Inteligente -->
+        <section class="search-section fade-in-up" id="searchSection">
+          <h2 class="section-title">Encontre seu curso ideal</h2>
+
+          <div class="search-container">
+            <div class="search-icon" aria-hidden="true">🔍</div>
+            <input
+              type="text"
+              class="search-input"
+              placeholder="Digite o nome do curso, tecnologia ou área de interesse..."
+              id="searchInput"
+              autocomplete="off"
+              role="searchbox"
+              aria-label="Buscar cursos"
+              aria-expanded="false"
+              aria-owns="searchSuggestions"
+            />
+
+            <div
+              class="search-suggestions"
+              id="searchSuggestions"
+              role="listbox"
+              aria-label="Sugestões de cursos"
+            >
+              <!-- Sugestões serão inseridas dinamicamente pelo JavaScript -->
+            </div>
+          </div>
+
+          <div class="filters" role="tablist" aria-label="Filtros de categoria">
+            <button
+              class="filter-chip active"
+              data-filter="all"
+              role="tab"
+              aria-selected="true"
+              id="filter-all"
+            >
+              Todos
+            </button>
+            <button
+              class="filter-chip"
+              data-filter="programacao"
+              role="tab"
+              aria-selected="false"
+              id="filter-programacao"
+            >
+              Programação
+            </button>
+            <button
+              class="filter-chip"
+              data-filter="design"
+              role="tab"
+              aria-selected="false"
+              id="filter-design"
+            >
+              Design
+            </button>
+            <button
+              class="filter-chip"
+              data-filter="marketing"
+              role="tab"
+              aria-selected="false"
+              id="filter-marketing"
+            >
+              Marketing
+            </button>
+            <button
+              class="filter-chip"
+              data-filter="data"
+              role="tab"
+              aria-selected="false"
+              id="filter-data"
+            >
+              Data Science
+            </button>
+          </div>
+        </section>
+
+        <!-- SOLUÇÃO 2: Formulário de Matrícula Melhorado -->
+        <section class="enrollment-form fade-in-up" id="enrollmentSection">
+          <div class="form-header">
+            <h2 class="form-title">Matricule-se no curso</h2>
+            <p class="form-subtitle">
+              Python para Data Science - Análise Avançada de Dados
+            </p>
+
+            <!-- Indicador de progresso -->
+            <div class="form-progress">
+              <div class="progress-bar" id="progressBar">
+                <div class="progress-fill" style="width: 0%"></div>
+              </div>
+              <span class="progress-text" id="progressText">0% completo</span>
+            </div>
+          </div>
+
+          <form
+            id="enrollmentForm"
+            novalidate
+            aria-label="Formulário de matrícula"
+          >
+            <div class="form-group">
+              <label for="fullName" class="form-label">
+                Nome completo
+                <span class="required" aria-label="campo obrigatório">*</span>
+              </label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                class="form-input"
+                placeholder="Digite seu nome completo"
+                required
+                aria-describedby="fullName-error fullName-success"
+                minlength="3"
+                autocomplete="name"
+              />
+              <div
+                class="error-message"
+                id="fullName-error"
+                role="alert"
+                aria-live="polite"
+              >
+                Por favor, digite seu nome completo
+              </div>
+              <div
+                class="success-message"
+                id="fullName-success"
+                role="status"
+                aria-live="polite"
+              >
+                ✓ Nome válido
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">
+                E-mail
+                <span class="required" aria-label="campo obrigatório">*</span>
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                placeholder="seu@email.com"
+                required
+                aria-describedby="email-error email-success"
+                autocomplete="email"
+              />
+              <div
+                class="error-message"
+                id="email-error"
+                role="alert"
+                aria-live="polite"
+              >
+                Por favor, digite um e-mail válido
+              </div>
+              <div
+                class="success-message"
+                id="email-success"
+                role="status"
+                aria-live="polite"
+              >
+                ✓ E-mail válido
+              </div>
+            </div>
+
+            <div class="form-group cpf-input">
+              <label for="cpf" class="form-label">
+                CPF
+                <span class="required" aria-label="campo obrigatório">*</span>
+              </label>
+              <input
+                type="text"
+                id="cpf"
+                name="cpf"
+                class="form-input"
+                placeholder="000.000.000-00"
+                maxlength="14"
+                required
+                aria-describedby="cpf-hint cpf-error cpf-success"
+                inputmode="numeric"
+              />
+              <div class="input-hint" id="cpf-hint">Apenas números</div>
+              <div
+                class="error-message"
+                id="cpf-error"
+                role="alert"
+                aria-live="polite"
+              >
+                CPF inválido. Verifique os dígitos
+              </div>
+              <div
+                class="success-message"
+                id="cpf-success"
+                role="status"
+                aria-live="polite"
+              >
+                ✓ CPF válido
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone" class="form-label">Telefone</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                class="form-input"
+                placeholder="(11) 99999-9999"
+                aria-describedby="phone-success"
+                autocomplete="tel"
+                inputmode="tel"
+              />
+              <div
+                class="success-message"
+                id="phone-success"
+                role="status"
+                aria-live="polite"
+              >
+                ✓ Telefone válido
+              </div>
+            </div>
+
+            <!-- SOLUÇÃO 4: Call to Actions Destacados -->
+            <div class="cta-section">
+              <button
+                type="submit"
+                class="btn-primary"
+                id="submitBtn"
+                aria-describedby="submit-help"
+              >
+                <span class="btn-text">Finalizar Matrícula</span>
+                <div
+                  class="btn-loading"
+                  style="display: none"
+                  aria-hidden="true"
+                >
+                  <div class="loading-spinner"></div>
+                  <span>Processando...</span>
+                </div>
+              </button>
+              <button type="button" class="btn-secondary" id="previewBtn">
+                Ver Prévia Grátis
+              </button>
+            </div>
+            <div id="submit-help" class="sr-only">
+              Ao clicar você aceita nossos termos de uso
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- SOLUÇÃO 3: Social Proof Autêntico -->
+      <aside
+        class="sidebar"
+        role="complementary"
+        aria-label="Informações do curso"
+      >
+        <section class="social-proof fade-in-up" id="socialProofSection">
+          <div class="social-proof-header">
+            <h3 class="proof-title">Curso Verificado</h3>
+            <div
+              class="verification-badge"
+              role="img"
+              aria-label="Curso certificado"
+            >
+              ✓ Certificado
+            </div>
+          </div>
+
+          <div
+            class="course-stats"
+            role="region"
+            aria-label="Estatísticas do curso"
+          >
+            <div class="stat-card">
+              <div
+                class="stat-number"
+                data-target="1247"
+                aria-label="Mil duzentos e quarenta e sete"
+              >
+                0
+              </div>
+              <div class="stat-label">Alunos ativos</div>
+            </div>
+            <div class="stat-card">
+              <div
+                class="stat-number"
+                data-target="4.8"
+                aria-label="Quatro vírgula oito"
+              >
+                0
+              </div>
+              <div class="stat-label">Avaliação</div>
+            </div>
+            <div class="stat-card">
+              <div
+                class="stat-number"
+                data-target="89"
+                aria-label="Oitenta e nove por cento"
+              >
+                0
+              </div>
+              <div class="stat-label">Taxa de conclusão</div>
+            </div>
+            <div class="stat-card">
+              <div
+                class="stat-number"
+                data-target="156"
+                aria-label="Cento e cinquenta e seis"
+              >
+                0
+              </div>
+              <div class="stat-label">Contratados</div>
+            </div>
+          </div>
+
+          <div class="testimonials">
+            <h4 class="testimonials-title">Depoimentos verificados</h4>
+
+            <div class="testimonial">
+              <div class="testimonial-text">
+                "Consegui uma vaga como Analista de Dados após 3 meses do curso.
+                O conteúdo é muito prático!"
+              </div>
+              <div class="testimonial-author">
+                Marina S. - Analista de Dados na TechCorp
+              </div>
+              <div class="testimonial-date">Há 2 semanas</div>
+            </div>
+
+            <div class="testimonial">
+              <div class="testimonial-text">
+                "O curso me deu a base sólida que precisava. Hoje trabalho com
+                Machine Learning."
+              </div>
+              <div class="testimonial-author">
+                Carlos M. - Data Scientist na DataLab
+              </div>
+              <div class="testimonial-date">Há 1 mês</div>
+            </div>
+
+            <div class="testimonial">
+              <div class="testimonial-text">
+                "Excelente didática e suporte. Migrei de área e estou realizado
+                profissionalmente."
+              </div>
+              <div class="testimonial-author">
+                Ana P. - Data Engineer na CloudTech
+              </div>
+              <div class="testimonial-date">Há 3 semanas</div>
+            </div>
+          </div>
+
+          <!-- Garantia e informações adicionais -->
+          <div class="guarantee-section">
+            <div
+              class="guarantee-badge"
+              role="img"
+              aria-label="Garantia de trinta dias"
+            >
+              🛡️ Garantia de 30 dias
+            </div>
+            <p class="guarantee-text">
+              Não ficou satisfeito? Devolvemos 100% do seu investimento.
+            </p>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Modal de confirmação -->
+    <div
+      class="modal-overlay"
+      id="modalOverlay"
+      style="display: none"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal">
+        <div class="modal-header">
+          <h3 class="modal-title" id="modal-title">Matrícula Realizada!</h3>
+          <button class="modal-close" id="modalClose" aria-label="Fechar modal">
+            ×
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="success-icon" role="img" aria-label="Sucesso">✅</div>
+          <p>Parabéns! Sua matrícula foi realizada com sucesso.</p>
+          <p>Você receberá um e-mail com as instruções para acessar o curso.</p>
+        </div>
+        <!-- <div class="modal-footer">
+                <button class="btn-primary" id="modalOk">Acessar Minha Área</button>
+            </div> -->
+      </div>
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="./script.js"></script>
+  </body>
+</html>
